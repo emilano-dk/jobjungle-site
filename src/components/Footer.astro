@@ -1,0 +1,40 @@
+---
+import { APP_URL } from '../consts'
+const year = new Date().getFullYear()
+---
+
+<footer class="border-t border-line mt-24">
+  <div class="max-w-6xl mx-auto px-5 py-12 grid gap-8 sm:grid-cols-3">
+    <div>
+      <a href="/" class="text-[16px] font-bold tracking-tight" style="letter-spacing:-0.6px">
+        <span class="text-ink">Job</span><span class="text-brand">Jungle</span>
+      </a>
+      <p class="text-sm text-muted mt-2 max-w-xs">
+        Hold styr på din jobsøgning — jobopslag, AI-match, ansøgninger og netværk, ét sted.
+      </p>
+    </div>
+
+    <div>
+      <p class="text-xs font-semibold text-ink uppercase tracking-wide mb-3">Produkt</p>
+      <ul class="space-y-2 text-sm">
+        <li><a href="/#funktioner" class="text-muted hover:text-ink transition">Funktioner</a></li>
+        <li><a href="/#saadan" class="text-muted hover:text-ink transition">Sådan virker det</a></li>
+        <li><a href={APP_URL} class="text-muted hover:text-ink transition">Log ind</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <p class="text-xs font-semibold text-ink uppercase tracking-wide mb-3">Indhold</p>
+      <ul class="space-y-2 text-sm">
+        <li><a href="/blog" class="text-muted hover:text-ink transition">Blog</a></li>
+        <li><a href="/rss.xml" class="text-muted hover:text-ink transition">RSS-feed</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-line">
+    <div class="max-w-6xl mx-auto px-5 py-5 text-xs text-muted">
+      © {year} JobJungle. Alle rettigheder forbeholdes.
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+---
+
+<BaseLayout title="Siden blev ikke fundet" description="Vi kunne ikke finde den side, du ledte efter." noindex={true}>
+  <section class="max-w-2xl mx-auto px-5 py-32 text-center">
+    <p class="text-6xl font-bold text-brand mb-4">404</p>
+    <h1 class="text-2xl font-bold text-ink mb-3">Siden blev ikke fundet</h1>
+    <p class="text-muted mb-8">Den side, du ledte efter, findes ikke — eller er flyttet.</p>
+    <div class="flex items-center justify-center gap-3">
+      <a href="/" class="text-sm font-semibold text-white bg-brand rounded-lg px-5 py-2.5 hover:opacity-90 transition">Til forsiden</a>
+      <a href="/blog" class="text-sm font-semibold text-ink border border-line rounded-lg px-5 py-2.5 hover:border-brand/40 transition">Læs bloggen</a>
+    </div>
+  </section>
+</BaseLayout>

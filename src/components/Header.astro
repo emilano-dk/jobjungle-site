@@ -1,0 +1,33 @@
+---
+import { APP_URL } from '../consts'
+
+const links = [
+  { href: '/#funktioner', label: 'Funktioner' },
+  { href: '/#saadan', label: 'Sådan virker det' },
+  { href: '/blog', label: 'Blog' },
+]
+---
+
+<header class="sticky top-0 z-50 bg-cream/90 backdrop-blur border-b border-line">
+  <div class="max-w-6xl mx-auto px-5 h-14 flex items-center justify-between">
+    <a href="/" class="text-[17px] font-bold tracking-tight" style="letter-spacing:-0.6px">
+      <span class="text-ink">Job</span><span class="text-brand">Jungle</span>
+    </a>
+
+    <nav class="hidden sm:flex items-center gap-7">
+      {links.map((l) => (
+        <a href={l.href} class="text-sm text-muted hover:text-ink transition">{l.label}</a>
+      ))}
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <a href={APP_URL} class="hidden sm:inline text-sm text-muted hover:text-ink transition">Log ind</a>
+      <a
+        href={APP_URL}
+        class="text-sm font-semibold text-white bg-brand rounded-lg px-4 py-2 hover:opacity-90 transition"
+      >
+        Prøv gratis
+      </a>
+    </div>
+  </div>
+</header>

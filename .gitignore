@@ -1,0 +1,16 @@
+# build output
+dist/
+.astro/
+
+# dependencies
+node_modules/
+
+# local env
+.env
+.env.production
+
+# vercel
+.vercel
+
+# macOS
+.DS_Store
