@@ -10,9 +10,9 @@ const features = [
     body: 'Gem et opslag, og JobJungle vurderer 1–10 hvor godt det passer til din profil — med begrundede fordele og ulemper.',
   },
   {
-    icon: '✍️',
-    title: 'Ansøgninger på minutter',
-    body: 'Generér en skræddersyet ansøgning i din egen skrivestil, baseret på jobbet og din baggrund.',
+    icon: '🗂️',
+    title: 'Overblik fra idé til tilbud',
+    body: 'Flyt hvert job gennem dine stadier — og se med det samme, hvor du er i processen.',
   },
   {
     icon: '🏢',
@@ -27,7 +27,7 @@ const features = [
   {
     icon: '📊',
     title: 'Aktivitet & momentum',
-    body: 'Et heatmap over din indsats holder dig i gang med ansøgninger, outreach og netværk.',
+    body: 'Et heatmap over din indsats holder dig i gang med jobs, outreach og netværk.',
   },
   {
     icon: '📍',
@@ -39,7 +39,53 @@ const features = [
 const steps = [
   { n: '1', title: 'Gem et jobopslag', body: 'Indsæt et link eller tekst — JobJungle udfylder automatisk titel, virksomhed, løn og lokation.' },
   { n: '2', title: 'Få AI-vurderingen', body: 'Se hvor godt jobbet matcher dig, og hvad der taler for og imod.' },
-  { n: '3', title: 'Ansøg og følg op', body: 'Skriv ansøgningen, flyt jobbet gennem dine stadier, og hold styr på det hele.' },
+  { n: '3', title: 'Ansøg og følg op', body: 'Flyt jobbet gennem dine stadier, og hold styr på det hele undervejs.' },
+]
+
+const tiers = [
+  {
+    name: 'Gratis',
+    price: '0 kr',
+    period: 'med din egen API-nøgle',
+    highlight: true,
+    badge: 'Tilgængelig nu',
+    cta: { label: 'Kom i gang', href: APP_URL, disabled: false },
+    features: [
+      'Ubegrænset antal jobopslag',
+      'AI-match og fit-score på hvert job',
+      'Virksomhedsindsigt, løn og afstand',
+      'Netværk og aktivitets-overblik',
+      'Du bruger din egen Anthropic-nøgle',
+    ],
+  },
+  {
+    name: 'Månedlig',
+    price: 'Kommer snart',
+    period: 'betal pr. måned',
+    highlight: false,
+    cta: { label: 'På vej', href: '#', disabled: true },
+    features: [
+      'Alt i Gratis',
+      'AI-credits inkluderet — ingen egen nøgle',
+      'Profilfoto-generator',
+      'Opsig når som helst',
+      'Prioriteret support',
+    ],
+  },
+  {
+    name: 'Årlig',
+    price: 'Kommer snart',
+    period: 'betal for et helt år på én gang',
+    highlight: false,
+    cta: { label: 'På vej', href: '#', disabled: true },
+    features: [
+      'Alt i Månedlig',
+      'Betal én gang — adgang i 12 måneder',
+      'Billigere pr. måned end månedlig',
+      'Profilfoto-generator',
+      'Prioriteret support',
+    ],
+  },
 ]
 
 const posts = (await getCollection('blog', ({ data }) => !data.draft))
@@ -71,15 +117,15 @@ const websiteLd = {
       Find dit næste job uden at miste overblikket
     </h1>
     <p class="text-lg text-muted max-w-2xl mx-auto mt-6">
-      JobJungle samler dine jobopslag, vurderer med AI hvor godt de matcher dig, skriver dine
-      ansøgninger og holder styr på dit netværk — så du kan fokusere på at lande jobbet.
+      JobJungle samler dine jobopslag, vurderer med AI hvor godt de matcher dig, og holder
+      styr på virksomheder og dit netværk — så du kan fokusere på at lande jobbet.
     </p>
     <div class="flex items-center justify-center gap-3 mt-9">
       <a href={APP_URL} class="text-sm font-semibold text-white bg-brand rounded-lg px-6 py-3 hover:opacity-90 transition shadow-lg shadow-brand/30">
         Kom i gang gratis
       </a>
       <a href="#funktioner" class="text-sm font-semibold text-ink border border-line rounded-lg px-6 py-3 hover:border-brand/40 transition">
-        Se funktioner
+        Se features
       </a>
     </div>
     <p class="text-xs text-muted mt-4">Log ind med Google · Ingen betaling for at komme i gang</p>
@@ -119,6 +165,61 @@ const websiteLd = {
         ))}
       </div>
     </div>
+  </section>
+
+  {/* Pricing */}
+  <section id="priser" class="max-w-6xl mx-auto px-5 py-20 scroll-mt-20">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl font-bold text-ink tracking-tight" style="letter-spacing:-0.6px">Vælg det der passer dig</h2>
+      <p class="text-muted mt-3 max-w-2xl mx-auto">
+        Kom gratis i gang med din egen API-nøgle — eller lad JobJungle stå for det hele.
+      </p>
+    </div>
+
+    <div class="grid gap-5 lg:grid-cols-3 items-stretch">
+      {tiers.map((tier) => (
+        <div class={`relative flex flex-col rounded-2xl p-7 border ${tier.highlight ? 'border-brand bg-white shadow-lg shadow-brand/10' : 'border-line bg-white'}`}>
+          {tier.badge && (
+            <span class="absolute -top-3 left-7 text-[11px] font-semibold text-white bg-brand rounded-full px-3 py-1">
+              {tier.badge}
+            </span>
+          )}
+          <h3 class="text-lg font-semibold text-ink">{tier.name}</h3>
+          <div class="mt-3 mb-1">
+            <span class="text-3xl font-bold text-ink tracking-tight" style="letter-spacing:-0.8px">{tier.price}</span>
+          </div>
+          <p class="text-sm text-muted mb-6">{tier.period}</p>
+
+          <ul class="space-y-2.5 flex-1">
+            {tier.features.map((f) => (
+              <li class="flex items-start gap-2.5 text-sm text-ink/80">
+                <span class="text-brand mt-0.5 shrink-0">✓</span>
+                <span>{f}</span>
+              </li>
+            ))}
+          </ul>
+
+          {tier.cta.disabled ? (
+            <span class="mt-7 text-center text-sm font-semibold text-muted border border-line rounded-lg px-5 py-2.5 cursor-default select-none">
+              {tier.cta.label}
+            </span>
+          ) : (
+            <a
+              href={tier.cta.href}
+              class={`mt-7 text-center text-sm font-semibold rounded-lg px-5 py-2.5 transition ${tier.highlight ? 'text-white bg-brand hover:opacity-90' : 'text-ink border border-line hover:border-brand/40'}`}
+            >
+              {tier.cta.label}
+            </a>
+          )}
+        </div>
+      ))}
+    </div>
+
+    <p class="text-center text-xs text-muted mt-6 max-w-2xl mx-auto">
+      Med gratis-planen bruger du din egen nøgle fra
+      <a href="https://console.anthropic.com" target="_blank" rel="noreferrer" class="text-brand hover:underline">console.anthropic.com</a>
+      — den er gratis at oprette, og du betaler kun for dit eget forbrug (typisk få kroner om måneden).
+    </p>
   </section>
 
   {/* Latest from blog */}

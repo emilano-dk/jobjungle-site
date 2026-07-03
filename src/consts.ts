@@ -4,7 +4,7 @@ export const APP_URL = 'https://app.jobjungle.dk'
 export const SITE_NAME = 'JobJungle'
 export const SITE_TAGLINE = 'Styr på din jobsøgning'
 export const SITE_DESCRIPTION =
-  'JobJungle samler hele din jobsøgning ét sted: gem jobopslag, få AI-vurdering af hvor godt de matcher dig, skriv ansøgninger og hold styr på dit netværk — alt sammen i én overskuelig app.'
+  'JobJungle samler hele din jobsøgning ét sted: gem jobopslag, få AI-vurdering af hvor godt de matcher dig, og hold styr på virksomheder og dit netværk — alt sammen i én overskuelig app.'
 export const SITE_LOCALE = 'da_DK'
 export const TWITTER_HANDLE = '@jobjungle'
 

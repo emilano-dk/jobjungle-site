@@ -27,7 +27,7 @@ En ansøgning skal fylde én side. Rekrutteren bruger i gennemsnit under et minu
 
 ## Tilpas hver gang
 
-En generisk ansøgning føles generisk. Du behøver ikke skrive fra bunden hver gang, men de første par linjer og et par konkrete referencer til stillingen skal være unikke. Det er her, [JobJungles ansøgningsgenerator](https://app.jobjungle.dk) sparer dig for timer — den skriver et skræddersyet udkast i din egen tone, som du finpudser.
+En generisk ansøgning føles generisk. Du behøver ikke skrive fra bunden hver gang, men de første par linjer og et par konkrete referencer til stillingen skal være unikke.
 
 ## Tjekliste før du sender
 

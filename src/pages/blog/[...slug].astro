@@ -10,8 +10,18 @@ export async function getStaticPaths() {
 
 type Props = CollectionEntry<'blog'>
 const post = Astro.props
-const { Content } = await post.render()
+const { Content, headings } = await post.render()
 const { title, description, pubDate, updatedDate, author, tags } = post.data
+
+// Reading time from the raw markdown (~200 words/min)
+const wordCount = post.body.split(/\s+/).filter(Boolean).length
+const readingTime = Math.max(1, Math.round(wordCount / 200))
+
+// Table of contents from h2/h3 (Astro auto-adds matching ids to the headings)
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3)
+
+// Author initials for the avatar (capital letters, e.g. "JobJungle" → "JJ")
+const initials = (author.match(/[A-ZÆØÅ]/g) || [author[0]]).join('').slice(0, 2).toUpperCase()
 
 const fmtDate = (d: Date) =>
   d.toLocaleDateString('da-DK', { day: 'numeric', month: 'long', year: 'numeric' })
@@ -33,6 +43,8 @@ const blogPostingLd = {
   },
   mainEntityOfPage: { '@type': 'WebPage', '@id': url },
   keywords: tags.join(', '),
+  wordCount,
+  timeRequired: `PT${readingTime}M`,
 }
 
 const breadcrumbLd = {
@@ -56,34 +68,100 @@ const breadcrumbLd = {
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(blogPostingLd)} />
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(breadcrumbLd)} />
 
-  <article class="max-w-2xl mx-auto px-5 pt-16 pb-24">
-    {/* Breadcrumb */}
-    <nav class="text-xs text-muted mb-6" aria-label="Brødkrumme">
-      <a href="/" class="hover:text-ink">Forside</a>
-      <span class="mx-1.5">/</span>
-      <a href="/blog" class="hover:text-ink">Blog</a>
-    </nav>
+  {/* Reading progress bar */}
+  <div id="reading-progress" class="fixed top-0 left-0 h-[3px] bg-brand z-[60] w-0 transition-[width] duration-75"></div>
 
-    <header class="mb-8">
-      <p class="text-xs text-muted mb-3">
-        {fmtDate(pubDate)}
-        {tags.length > 0 && <span> · {tags.join(' · ')}</span>}
-      </p>
-      <h1 class="text-3xl sm:text-4xl font-bold text-ink tracking-tight leading-tight" style="letter-spacing:-0.8px">
+  <article class="max-w-5xl mx-auto px-5 pt-14 pb-24">
+    {/* Header */}
+    <div class="max-w-3xl">
+      <nav class="text-xs text-muted mb-6" aria-label="Brødkrumme">
+        <a href="/" class="hover:text-ink">Forside</a>
+        <span class="mx-1.5">/</span>
+        <a href="/blog" class="hover:text-ink">Blog</a>
+      </nav>
+
+      {tags.length > 0 && (
+        <p class="text-xs font-semibold text-brand uppercase tracking-wide mb-3">{tags[0]}</p>
+      )}
+      <h1 class="text-3xl sm:text-[2.5rem] font-bold text-ink tracking-tight leading-[1.1]" style="letter-spacing:-0.8px">
         {title}
       </h1>
       <p class="text-lg text-muted mt-4 leading-relaxed">{description}</p>
-    </header>
 
-    <div class="prose">
-      <Content />
+      {/* Author + meta */}
+      <div class="flex items-center gap-3 mt-7 pb-8 border-b border-line">
+        <div class="w-11 h-11 rounded-full bg-brand text-white flex items-center justify-center text-sm font-bold shrink-0 select-none">
+          {initials}
+        </div>
+        <div class="text-sm leading-tight">
+          <p class="font-semibold text-ink">{author}</p>
+          <p class="text-muted text-xs mt-0.5">
+            {fmtDate(pubDate)} · {readingTime} min læsning
+          </p>
+        </div>
+      </div>
     </div>
 
-    <div class="mt-14 pt-8 border-t border-line text-center">
-      <p class="text-ink font-semibold mb-3">Kom i gang med JobJungle</p>
-      <a href="https://app.jobjungle.dk" class="inline-block text-sm font-semibold text-white bg-brand rounded-lg px-6 py-3 hover:opacity-90 transition">
-        Prøv gratis
-      </a>
+    {/* Body + sticky TOC */}
+    <div class="lg:grid lg:grid-cols-[1fr_15rem] lg:gap-12 mt-10">
+      <div class="min-w-0 max-w-2xl">
+        {/* Mobile TOC */}
+        {toc.length > 0 && (
+          <details class="lg:hidden mb-8 border border-line rounded-xl p-4 bg-white">
+            <summary class="text-sm font-semibold text-ink cursor-pointer select-none">Indhold</summary>
+            <nav class="mt-3 space-y-2">
+              {toc.map((h) => (
+                <a href={`#${h.slug}`} class={`block text-sm text-muted hover:text-brand transition ${h.depth === 3 ? 'pl-4' : ''}`}>
+                  {h.text}
+                </a>
+              ))}
+            </nav>
+          </details>
+        )}
+
+        <div class="prose">
+          <Content />
+        </div>
+
+        <div class="mt-14 pt-8 border-t border-line text-center">
+          <p class="text-ink font-semibold mb-3">Kom i gang med JobJungle</p>
+          <a href="https://app.jobjungle.dk" class="inline-block text-sm font-semibold text-white bg-brand rounded-lg px-6 py-3 hover:opacity-90 transition">
+            Prøv gratis
+          </a>
+        </div>
+      </div>
+
+      {/* Desktop sticky TOC */}
+      {toc.length > 0 && (
+        <aside class="hidden lg:block">
+          <div class="sticky top-20">
+            <p class="text-xs font-semibold text-ink uppercase tracking-wide mb-3">Indhold</p>
+            <nav class="border-l border-line">
+              {toc.map((h) => (
+                <a
+                  href={`#${h.slug}`}
+                  class={`block text-sm text-muted hover:text-brand hover:border-brand transition border-l-2 border-transparent -ml-px py-1 ${h.depth === 3 ? 'pl-6 text-[13px]' : 'pl-3'}`}
+                >
+                  {h.text}
+                </a>
+              ))}
+            </nav>
+          </div>
+        </aside>
+      )}
     </div>
   </article>
+
+  <script is:inline>
+    const bar = document.getElementById('reading-progress')
+    const update = () => {
+      const el = document.documentElement
+      const max = el.scrollHeight - el.clientHeight
+      const pct = max > 0 ? (el.scrollTop / max) * 100 : 0
+      bar.style.width = pct + '%'
+    }
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    update()
+  </script>
 </BaseLayout>
